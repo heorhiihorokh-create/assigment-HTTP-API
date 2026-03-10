@@ -317,11 +317,31 @@ class StudentType:
 
 
 # -------------------------
-# GraphQL Query
+# GraphQL Types
+# -------------------------
+
+@strawberry.experimental.pydantic.type(model=Lecturer, all_fields=True)
+class LecturerType:
+    pass
+
+
+@strawberry.experimental.pydantic.type(model=Course, all_fields=True)
+class CourseType:
+    pass
+
+
+@strawberry.experimental.pydantic.type(model=Student, all_fields=True)
+class StudentType:
+    pass
+
+
+# -------------------------
+# Query
 # -------------------------
 
 @strawberry.type
 class Query:
+
     @strawberry.field
     def lecturers(self) -> List[LecturerType]:
         return lecturers
@@ -335,7 +355,49 @@ class Query:
         return students
 
 
-schema = strawberry.Schema(query=Query)
+# -------------------------
+# Mutation
+# -------------------------
+
+@strawberry.type
+class Mutation:
+
+    @strawberry.mutation
+    def create_student(self, name: str, track: str, semester: int) -> StudentType:
+        new_student = Student(name=name, track=track, semester=semester, courses=[])
+        students.append(new_student)
+        return new_student
+
+    @strawberry.mutation
+    def create_course(
+        self,
+        title: str,
+        description: Optional[str],
+        semester: int,
+        pillar: str
+    ) -> CourseType:
+
+        new_course = Course(
+            title=title,
+            description=description,
+            semester=semester,
+            pillar=pillar,
+            tags=[],
+            tracks=[],
+            lecturers=[],
+            students=[]
+        )
+
+        courses.append(new_course)
+        return new_course
+
+
+# -------------------------
+# Schema
+# -------------------------
+
+schema = strawberry.Schema(query=Query, mutation=Mutation)
+
 graphql_app = GraphQLRouter(schema)
 
 app.include_router(graphql_app, prefix="/graphql")
