@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Nathan",
+        "track": "AI Engineer",
+        "semester": 5,
+        "courses": ["MLOps", "Deep Learning"]
+    },
+    {
+        "name": "Wouter",
+        "track": "AI Engineer",
+        "semester": 5,
+        "courses": ["Deep Learning"]
+    },
+    {
+        "name": "Alice",
+        "track": "Next Web Developer",
+        "semester": 5,
+        "courses": ["Web Advanced"]
+    }
+]
